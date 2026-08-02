@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ product.name }}</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #fcfcfc; margin: 0; padding: 0; }
+        .navbar { background: #ffffff; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eaeaea; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .logo { font-size: 22px; font-weight: bold; color: #2c3e50; letter-spacing: 1px; }
+        .nav-links a { text-decoration: none; font-weight: 600; }
+        .nav-home { color: #555555; margin-left: 25px; }
+        .nav-cart { background: #2c3e50; color: #ffffff; padding: 8px 16px; border-radius: 20px; }
+
+        .container { max-width: 600px; margin: 50px auto; padding: 0 20px; text-align: center; }
+        .product-box { background: white; border: 1px solid #eaeaea; padding: 40px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); }
+        h1 { color: #2c3e50; }
+        p { color: #666; line-height: 1.6; }
+        .price { color: #e74c3c; font-size: 24px; font-weight: bold; margin: 20px 0; }
+        .btn-cart { display: inline-block; background: #27ae60; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; margin-left: 10px; font-weight: bold; }
+        .btn-cart:hover { background: #219653; }
+        .btn-back { display: inline-block; background: #95a5a6; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; font-weight: bold; }
+        .btn-back:hover { background: #7f8c8d; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MODA STORE 👔</div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-home">الرئيسية</a>
+            <a href="{% url 'cart_detail' %}" class="nav-cart">🛍️ سلة المشتريات</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="product-box">
+            <h1>{{ product.name }}</h1>
+            <p>{{ product.description }}</p>
+            <div class="price">{{ product.price }} جنيه</div>
+            <br>
+            <a href="{% url 'add_to_cart' product.id %}" class="btn-cart">أضف إلى السلة</a>
+            <a href="{% url 'home' %}" class="btn-back">العودة للرئيسية</a>
+        </div>
+    </div>
+
+</body>
+</html>

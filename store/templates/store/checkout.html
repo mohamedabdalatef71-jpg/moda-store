@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>إتمام الطلب - MODA STORE</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #eaeded; margin: 0; padding: 0; }
+        .navbar { background: #131921; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .logo { font-size: 22px; font-weight: bold; color: #ff9900; letter-spacing: 1px; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: white; }
+        .nav-home { margin-left: 25px; }
+        .nav-cart { background: #ffa724; color: #111; padding: 8px 16px; border-radius: 4px; }
+
+        .container { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        h1 { font-size: 24px; color: #0f1111; margin-bottom: 25px; text-align: center; border-bottom: 1px solid #ddd; padding-bottom: 15px; }
+        
+        .form-group { margin-bottom: 20px; text-align: right; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #0f1111; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; border: 1px solid #888; border-radius: 4px; font-size: 16px; box-sizing: border-box; outline: none; }
+        .form-group input:focus, .form-group textarea:focus { border-color: #e77600; box-shadow: 0 0 3px 2px #fbd8b4; }
+        
+        .btn-location { background: #007185; color: white; border: none; padding: 8px 12px; border-radius: 4px; cursor: pointer; font-size: 14px; margin-bottom: 8px; font-weight: bold; }
+        .btn-location:hover { background: #005f6b; }
+
+        .btn-submit { display: block; width: 100%; background: #ffd814; color: #0f1111; text-align: center; padding: 12px 0; border-radius: 8px; font-weight: bold; border: 1px solid #fcd200; cursor: pointer; font-size: 16px; margin-top: 20px; }
+        .btn-submit:hover { background: #f7ca00; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MODA STORE 🛒</div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-home">الرئيسية</a>
+            <a href="{% url 'cart_detail' %}" class="nav-cart">سلة المشتريات</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>إدخال بيانات الشحن</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="first_name">الاسم:</label>
+                <input type="text" id="first_name" name="first_name" required placeholder="أدخل اسمك الكامل">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">رقم الهاتف:</label>
+                <input type="text" id="phone" name="phone" required placeholder="رقم الموبايل للتواصل">
+            </div>
+            
+            <div class="form-group">
+                <label for="address">العنوان بالتفصيل:</label>
+                <button type="button" class="btn-location" onclick="getLocation()">📍 تحديد موقعي الحالي على الخريطة</button>
+                <textarea id="address" name="address" rows="4" required placeholder="اكتب عنوانك بالتفصيل أو استخدم زر تحديد الموقع..."></textarea>
+            </div>
+            
+            <button type="submit" class="btn-submit">تأكيد الطلب</button>
+        </form>
+    </div>
+
+    <script>
+        function getLocation() {
+            const addressField = document.getElementById("address");
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function(position) {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    addressField.value = "موقع العميل (خرائط جوجل):\nhttps://www.google.com/maps?q=" + lat + "," + lon;
+                }, function(error) {
+                    alert("عذراً، لم نتمكن من تحديد موقعك. تأكد من تفعيل خدمة الموقع (GPS).");
+                });
+            } else {
+                alert("متصفحك لا يدعم خاصية تحديد الموقع.");
+            }
+        }
+    </script>
+
+</body>
+</html>

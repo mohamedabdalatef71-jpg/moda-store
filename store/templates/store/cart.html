@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>سلة المشتريات - MODA STORE</title>
+    <style>
+        body { font-family: Tahoma, sans-serif; background-color: #eaeded; margin: 0; padding: 0; }
+        .navbar { background: #131921; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; color: white; }
+        .logo { font-size: 22px; font-weight: bold; color: #ff9900; letter-spacing: 1px; }
+        .nav-links a { text-decoration: none; font-weight: 600; color: white; }
+        .nav-home { margin-left: 25px; }
+        .nav-cart { background: #ffa724; color: #111; padding: 8px 16px; border-radius: 4px; }
+
+        .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; display: flex; gap: 20px; align-items: flex-start; }
+        
+        .cart-products-section { flex: 2; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .cart-products-section h1 { font-size: 24px; border-bottom: 1px solid #ddd; padding-bottom: 15px; margin-top: 0; color: #0f1111; }
+        
+        .cart-item-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eaeded; padding: 20px 0; }
+        .item-info { flex: 2; text-align: right; }
+        .item-name { font-size: 18px; font-weight: bold; color: #007185; margin-bottom: 5px; }
+        .item-price { color: #B12704; font-size: 18px; font-weight: bold; }
+        
+        .item-actions { display: flex; align-items: center; gap: 15px; }
+        .btn-qty { background: #f0f2f2; color: #0f1111; padding: 5px 12px; border-radius: 8px; text-decoration: none; font-weight: bold; border: 1px solid #d5d9d9; }
+        .btn-qty:hover { background: #e3e6e6; }
+        .btn-remove { color: #007185; background: none; border: none; cursor: pointer; font-size: 14px; padding: 0; text-decoration: underline; }
+        .btn-remove:hover { color: #c7511f; }
+
+        .cart-summary-section { flex: 1; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+        .summary-title { font-size: 18px; font-weight: bold; color: #0f1111; margin-bottom: 15px; }
+        .subtotal { font-size: 20px; font-weight: bold; color: #0f1111; margin-bottom: 20px; }
+        
+        .btn-checkout { display: block; width: 100%; background: #ffd814; color: #0f1111; text-align: center; padding: 12px 0; border-radius: 8px; text-decoration: none; font-weight: bold; border: 1px solid #fcd200; box-sizing: border-box; }
+        .btn-checkout:hover { background: #f7ca00; }
+        
+        .btn-home { display: inline-block; margin-top: 15px; text-align: center; width: 100%; color: #007185; text-decoration: none; font-size: 14px; }
+        .btn-home:hover { text-decoration: underline; color: #c7511f; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">MODA STORE 🛒</div>
+        <div class="nav-links">
+            <a href="{% url 'home' %}" class="nav-home">الرئيسية</a>
+            <a href="{% url 'cart_detail' %}" class="nav-cart">سلة المشتريات</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="cart-products-section">
+            <h1>سلة المشتريات</h1>
+            {% if cart_items %}
+                {% for item in cart_items %}
+                <div class="cart-item-row">
+                    <div class="item-info">
+                        <div class="item-name">{{ item.product.name }}</div>
+                        <div class="item-price">{{ item.product.price }} جنيه</div>
+                    </div>
+                    
+                    <div class="item-actions">
+                        <div>
+                            <a href="{% url 'decrease_cart' item.product.id %}" class="btn-qty">-</a>
+                            <span style="font-weight: bold; margin: 0 10px; font-size: 16px;">{{ item.quantity }}</span>
+                            <a href="{% url 'increase_cart' item.product.id %}" class="btn-qty">+</a>
+                        </div>
+                        <div>
+                            <a href="{% url 'remove_from_cart' item.product.id %}" class="btn-remove">حذف</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="color: #555; text-align: center; padding: 30px 0;">سلة المشتريات فارغة حالياً.</p>
+            {% endif %}
+        </div>
+
+        <div class="cart-summary-section">
+            <div class="summary-title">ملخص الطلب</div>
+            <div class="subtotal">الإجمالي: {{ total_price }} جنيه</div>
+            
+            <a href="{% url 'checkout' %}" class="btn-checkout">المتابعة لإتمام الشراء</a>
+            <a href="{% url 'home' %}" class="btn-home">متابعة التسوق</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
